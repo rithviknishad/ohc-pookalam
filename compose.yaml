@@ -1,0 +1,19 @@
+services:
+  web:
+    build: .
+    image: ohc-pookalam:latest
+    container_name: ohc-pookalam
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      # The path of the SQLite file inside the container.
+      POOKALAM_DB_PATH: /data/pookalam.db
+      # Optional. A token increases the GitHub API rate limit.
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+    volumes:
+      # The named volume keeps the votes after a restart or an image update.
+      - pookalam-data:/data
+
+volumes:
+  pookalam-data:

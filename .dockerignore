@@ -1,0 +1,19 @@
+# Files that the image does not need.
+node_modules
+.next
+.git
+.github
+data
+*.db
+*.db-shm
+*.db-wal
+.env
+.env.local
+.env.*.local
+npm-debug.log*
+.DS_Store
+README.md
+DEPLOY.md
+Dockerfile
+.dockerignore
+compose.yaml
